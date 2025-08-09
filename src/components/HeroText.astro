@@ -1,0 +1,50 @@
+---
+import { baseUrl } from '@/utils/functions';
+
+const imgSrc = baseUrl('/assets/lightswind.png');
+---
+
+<section class='am-hero-text'>
+  <h2 class='am-h2'>
+    20 Components Using Lightswind.Ui <img src={imgSrc} alt='lightswind logo' />
+  </h2>
+</section>
+
+<style>
+  .am-hero-text {
+    height: 100vh;
+    display: flex;
+    flex-wrap: wrap;
+    place-content: center;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+
+    h2 {
+      padding: 2vmax;
+      letter-spacing: 0.5vmax;
+      font-size: 2.5vmax;
+      background-clip: text;
+      max-width: 80%;
+      text-align: center;
+      color: transparent;
+      background-image: linear-gradient(to right, #3177ff, #ff4f12);
+      animation: rotado 1s ease-in-out both;
+
+      img {
+        width: 2.5vmax;
+        display: inline-flex;
+        transform: translateY(0.5vmax);
+        margin-left: 0.3vmax;
+      }
+    }
+  }
+
+  @keyframes rotado {
+    0% {
+      transform: rotateX(90deg);
+    }
+    100% {
+      transform: rotateX(0deg);
+    }
+  }
+</style>

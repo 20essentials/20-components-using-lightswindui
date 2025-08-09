@@ -1,0 +1,266 @@
+---
+import { baseUrl } from '@/utils/functions';
+
+const NUM_OF_CIRCLES = 20;
+
+const arrayOfSliders = [
+  {
+    title: 'Smokey Cursor',
+    repo: 'https://github.com/20essentials/project-1026',
+    web: 'https://20essentials.github.io/project-1026/',
+    localImage: '/assets/project-1026.avif',
+    id: '001'
+  },
+  {
+    title: 'Slider Hover',
+    repo: 'https://github.com/20essentials/project-1037',
+    web: 'https://20essentials.github.io/project-1037/',
+    localImage: '/assets/project-1037.avif',
+    id: '002'
+  },
+  {
+    title: '3d Marquee',
+    repo: 'https://github.com/20essentials/project-1039',
+    web: 'https://20essentials.github.io/project-1039/',
+    localImage: '/assets/project-1039.avif',
+    id: '003'
+  },
+  {
+    title: 'Border Beam',
+    repo: 'https://github.com/20essentials/project-1048',
+    web: 'https://20essentials.github.io/project-1048/',
+    localImage: '/assets/project-1048.avif',
+    id: '004'
+  },
+  {
+    title: 'Code hover',
+    repo: 'https://github.com/20essentials/project-1051',
+    web: 'https://20essentials.github.io/project-1051/',
+    localImage: '/assets/project-1051.avif',
+    id: '005'
+  },
+  {
+    title: 'LightWind',
+    repo: 'https://github.com/20essentials/project-1053',
+    web: 'https://20essentials.github.io/project-1053/',
+    localImage: '/assets/project-1053.avif',
+    id: '006'
+  },
+  {
+    title: 'Lens',
+    repo: 'https://github.com/20essentials/project-1055',
+    web: 'https://20essentials.github.io/project-1055/',
+    localImage: '/assets/project-1055.avif',
+    id: '007'
+  },
+  {
+    title: 'Seasonal Hover Cards',
+    repo: 'https://github.com/20essentials/project-1057',
+    web: 'https://20essentials.github.io/project-1057/',
+    localImage: '/assets/project-1057.avif',
+    id: '008'
+  },
+  {
+    title: 'Magic Cursor',
+    repo: 'https://github.com/20essentials/project-1060',
+    web: 'https://20essentials.github.io/project-1060/',
+    localImage: '/assets/project-1060.avif',
+    id: '009'
+  },
+  {
+    title: 'Top Loader',
+    repo: 'https://github.com/20essentials/project-1070',
+    web: 'https://20essentials.github.io/project-1070/',
+    localImage: '/assets/project-1070.avif',
+    id: '010'
+  },
+  {
+    title: '3D Image Ring',
+    repo: 'https://github.com/20essentials/project-1073',
+    web: 'https://20essentials.github.io/project-1073/',
+    localImage: '/assets/project-1073.avif',
+    id: '011'
+  },
+  {
+    title: 'Woofy Hover',
+    repo: 'https://github.com/20essentials/project-1076',
+    web: 'https://20essentials.github.io/project-1076/',
+    localImage: '/assets/project-1076.avif',
+    id: '012'
+  },
+  {
+    title: 'Scroll Reveal',
+    repo: 'https://github.com/20essentials/project-1081',
+    web: 'https://20essentials.github.io/project-1081/',
+    localImage: '/assets/project-1081.avif',
+    id: '013'
+  },
+  {
+    title: 'Animated Wave',
+    repo: 'https://github.com/20essentials/project-1084',
+    web: 'https://20essentials.github.io/project-1084/',
+    localImage: '/assets/project-1084.avif',
+    id: '014'
+  },
+  {
+    title: 'Gradient Background',
+    repo: 'https://github.com/20essentials/project-1087',
+    web: 'https://20essentials.github.io/project-1087/',
+    localImage: '/assets/project-1087.avif',
+    id: '015'
+  },
+  {
+    title: 'Hell Background',
+    repo: 'https://github.com/20essentials/project-1089',
+    web: 'https://20essentials.github.io/project-1089/',
+    localImage: '/assets/project-1089.avif',
+    id: '016'
+  },
+  {
+    title: 'Reflect Background',
+    repo: 'https://github.com/20essentials/project-1091',
+    web: 'https://20essentials.github.io/project-1091/',
+    localImage: '/assets/project-1091.avif',
+    id: '017'
+  },
+  {
+    title: 'Shade Background',
+    repo: 'https://github.com/20essentials/project-1094',
+    web: 'https://20essentials.github.io/project-1094/',
+    localImage: '/assets/project-1094.avif',
+    id: '018'
+  },
+  {
+    title: 'Ocean Wave',
+    repo: 'https://github.com/20essentials/project-1043',
+    web: 'https://20essentials.github.io/project-1043/',
+    localImage: '/assets/project-1043.avif',
+    id: '019'
+  },
+  {
+    title: 'Smooth Cursor',
+    repo: 'https://github.com/20essentials/project-1063',
+    web: 'https://20essentials.github.io/project-1063/',
+    localImage: '/assets/project-1063.avif',
+    id: '020'
+  }
+];
+---
+
+<section class='am-hero'>
+  <aside class='am-container-circle'>
+    {
+      arrayOfSliders.map((props, i) => (
+        <div
+          class='anchor-circle'
+          data-anchor={props.repo}
+          style={{ '--r': `${(360 / NUM_OF_CIRCLES) * (i + 1)}deg` }}
+        >
+          <img
+            class='am-circle'
+            src={baseUrl(props.localImage)}
+            draggable='false'
+          />
+        </div>
+      ))
+    }
+  </aside>
+  <h2 class='message'>Spin Me!</h2>
+</section>
+
+<script>
+  import { $, $$ } from '@/utils/functions';
+  import gsap from 'gsap';
+  import Draggable from 'gsap/Draggable';
+  import InertiaPlugin from 'gsap/InertiaPlugin';
+  gsap.registerPlugin(Draggable, InertiaPlugin);
+  const $containerCircle = $('.am-container-circle') as HTMLElement;
+  const $allCircles = $$('.anchor-circle');
+
+  document.addEventListener('click', e => {
+    const target = e.target as HTMLElement;
+    if (target.matches('.anchor-circle')) {
+      const href = target.dataset.anchor;
+      window.open(href, '_blank');
+    }
+  });
+
+  Draggable.create($containerCircle, {
+    type: 'rotation',
+    inertia: true,
+
+    onDrag: function () {
+      const containerRotation =
+        Number(gsap.getProperty($containerCircle, 'rotation')) % 360;
+
+      $allCircles.forEach(circleAnchor => {
+        const rValue = getRotationFromCSSVar(circleAnchor, '--r');
+        const img = circleAnchor.querySelector('.am-circle');
+        if (img) {
+          const totalRotation = containerRotation + rValue;
+          gsap.set(img, { rotation: -totalRotation });
+        }
+      });
+    },
+    onThrowUpdate: function () {
+      this.vars.onDrag.call(this);
+    }
+  });
+
+  //@ts-ignore
+  function getRotationFromCSSVar(element, varName) {
+    const value = getComputedStyle(element).getPropertyValue(varName).trim();
+    if (!value.endsWith('deg')) return 0;
+    return parseFloat(value.replace('deg', ''));
+  }
+</script>
+
+<style>
+  .message {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.5vmax;
+    color: transparent;
+    text-align: center;
+    background-clip: text;
+    background-image: linear-gradient(to right, #3177ff, #ff4f12);
+  }
+
+  .am-hero {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-wrap: wrap;
+    overflow: hidden;
+    place-content: center;
+    position: relative;
+  }
+
+  .am-container-circle {
+    --size: 30vmax;
+    --origin: calc(var(--size) / 2);
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50% / 40%;
+
+    .anchor-circle {
+      width: 6vmax;
+      height: 6vmax;
+      position: absolute;
+      transform-origin: var(--origin) var(--origin);
+      transform: rotate(var(--r));
+      border-radius: 50%;
+
+      .am-circle {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: inherit;
+        pointer-events: none;
+        transform: rotate(calc(var(--r) * -1));
+      }
+    }
+  }
+</style>
