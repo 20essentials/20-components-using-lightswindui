@@ -9,16 +9,10 @@ export default defineConfig({
     assets: 'static'
   },
 
-  //Deploy normal project
-  // base: '/project-1122/',
-  // site: 'https://20essentials.github.io/project-1122/'
-
-  //Deploy 20 Projects
-  base: '/20-components-using-lightswindui/',
-  site: 'https://20essentials.github.io/20-components-using-lightswindui/',
-
-  //Localhost
-  // site: 'http://localhost:4321/',
+  base: import.meta.env.DEV ? undefined : '/20-components-using-lightswindui/',
+  site: import.meta.env.DEV
+    ? 'http://localhost:4321/'
+    : 'https://20essentials.github.io/20-components-using-lightswindui/',
 
   integrations: [react()]
 });

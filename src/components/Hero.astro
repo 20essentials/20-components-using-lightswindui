@@ -174,21 +174,30 @@ const arrayOfSliders = [
   import Draggable from 'gsap/Draggable';
   import InertiaPlugin from 'gsap/InertiaPlugin';
   gsap.registerPlugin(Draggable, InertiaPlugin);
+
   const $containerCircle = $('.am-container-circle') as HTMLElement;
   const $allCircles = $$('.anchor-circle');
 
+  // Función para abrir links
+  function handleAnchorClick(target: HTMLElement) {
+    const href = target.dataset.anchor;
+    if (href) {
+      window.open(href, '_blank');
+    }
+  }
+
+  // Click global para desktop
   document.addEventListener('click', e => {
     const target = e.target as HTMLElement;
     if (target.matches('.anchor-circle')) {
-      const href = target.dataset.anchor;
-      window.open(href, '_blank');
+      handleAnchorClick(target);
     }
   });
 
+  // Draggable
   Draggable.create($containerCircle, {
     type: 'rotation',
     inertia: true,
-
     onDrag: function () {
       const containerRotation =
         Number(gsap.getProperty($containerCircle, 'rotation')) % 360;
@@ -204,6 +213,13 @@ const arrayOfSliders = [
     },
     onThrowUpdate: function () {
       this.vars.onDrag.call(this);
+    },
+    // <-- Aquí agregamos el handle click para mobile
+    onClick: function (e: any) {
+      const target = e.target as HTMLElement;
+      if (target.matches('.anchor-circle')) {
+        handleAnchorClick(target);
+      }
     }
   });
 
